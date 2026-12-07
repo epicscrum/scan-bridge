@@ -1,0 +1,45 @@
+{
+  "name": "@epicscrum/scan-bridge",
+  "version": "1.0.0",
+  "description": "Physical document capture bridge (4-point homography math, DesktopWebcamAdapter, MobileFieldMatAdapter, HotFolderAdapter) feeding @epicscrum/document-capture.",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "smoke": "node -e \"import('./dist/esm/index.js')\"",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build && npm run smoke"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epicscrum/scan-bridge.git"
+  },
+  "author": "Colin Cullis",
+  "license": "UNLICENSED"
+}
