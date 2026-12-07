@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/scan-bridge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Physical document capture bridge (4-point homography math, DesktopWebcamAdapter, MobileFieldMatAdapter, HotFolderAdapter) feeding @epicscrum/document-capture.",
   "type": "module",
   "sideEffects": false,
